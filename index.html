@@ -3,67 +3,159 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Галерея — Ева Зинатулина</title>
+  <title>Ева Зинатулина — галерея</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
-    :root{
+    :root {
       --bg: #faf7ff;
       --card: #ffffff;
-      --accent: #8b5cf6;   /* сиреневый */
-      --accent-2: #22c55e; /* мятный */
-      --muted: #94a3b8;
+      --accent: #8b5cf6;
       --shadow: 0 10px 30px rgba(0,0,0,.06);
       --radius: 18px;
     }
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#0f172a}
-    header{
-      position:sticky;top:0;z-index:10;
-      background:linear-gradient(180deg,#faf7ff 60%, rgba(250,247,255,0));
-      backdrop-filter:saturate(1.1);
-      padding:24px 16px 8px;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: Nunito, system-ui, sans-serif;
+      color: #0f172a;
     }
-    .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-    .title{display:flex;align-items:center;gap:14px}
-    .title h1{margin:0;font-size:28px;font-weight:800;letter-spacing:.3px}
-    .chip{background:#fff;padding:6px 10px;border-radius:999px;font-size:12px;color:#6b7280;box-shadow:var(--shadow)}
-    .panel{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-    .panel .field{background:var(--card);border-radius:999px;padding:8px 12px;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
-    .panel input, .panel select{border:none;outline:none;background:transparent;font:inherit;color:inherit}
-    .btn{border:none;cursor:pointer;border-radius:999px;padding:10px 14px;font-weight:700;color:#fff;background:var(--accent);box-shadow:var(--shadow)}
-    .btn.ghost{background:#fff;color:#374151}
-
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;padding:18px 16px 40px}
-    .card{position:relative;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .1s ease}
-    .card:hover{transform:translateY(-2px)}
-    .card img{width:100%;height:180px;object-fit:cover;display:block;background:#f1f5f9}
-    .caption{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:13px;color:#475569}
-    .date{color:#64748b}
-
-    .empty{padding:40px;text-align:center;color:#64748b}
-
-    /* Lightbox */
-    .lightbox{position:fixed;inset:0;background:rgba(15,23,42,.88);display:none;align-items:center;justify-content:center;z-index:50}
-    .lightbox.show{display:flex}
-    .lightbox img{max-width:94vw;max-height:86vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
-    .lightbox .topbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);color:#e5e7eb;font-weight:700}
-    .x{position:fixed;top:14px;right:16px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:22px;cursor:pointer}
-    .nav{position:fixed;inset:0;pointer-events:none}
-    .nav button{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;border:none;background:rgba(255,255,255,.12);color:#fff;width:48px;height:64px;border-radius:12px;font-size:26px;cursor:pointer}
-    .nav .prev{left:10px}
-    .nav .next{right:10px}
-
-    /* Loader */
-    .loader{display:flex;gap:10px;align-items:center;color:#64748b;padding:28px}
-    .dot{width:10px;height:10px;border-radius:50%;background:#c4b5fd;animation:b 1s infinite alternate}
-    .dot:nth-child(2){animation-delay:.2s}
-    .dot:nth-child(3){animation-delay:.4s}
-    @keyframes b{to{opacity:.2;transform:translateY(-6px)}}
-
-    /* Footer */
-    footer{padding:28px 16px;color:#94a3b8;text-align:center}
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: linear-gradient(180deg,#faf7ff 60%, rgba(250,247,255,0));
+      padding: 24px 16px 8px;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    .title { display: flex; align-items: center; gap: 14px; }
+    .title h1 { margin: 0; font-size: 28px; font-weight: 800; }
+    .chip {
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #6b7280;
+      box-shadow: var(--shadow);
+    }
+    .panel {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .field {
+      background: var(--card);
+      border-radius: 999px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    input, select {
+      border: none;
+      outline: none;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+    }
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: #374151;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+      padding: 18px 16px 40px;
+    }
+    .card {
+      position: relative;
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform .1s ease;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      background: #f1f5f9;
+    }
+    .caption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #475569;
+      text-align: center;
+      background: #fff;
+    }
+    .empty {
+      padding: 40px;
+      text-align: center;
+      color: #64748b;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+    .lightbox.show { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    }
+    .x {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .nav button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      width: 48px;
+      height: 64px;
+      border-radius: 12px;
+      font-size: 26px;
+      cursor: pointer;
+    }
+    .nav .prev { left: 10px; }
+    .nav .next { right: 10px; }
+    footer {
+      padding: 28px 16px;
+      color: #94a3b8;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -75,189 +167,128 @@
         <span class="chip">детская галерея</span>
       </div>
       <div class="panel">
-        <div class="field" title="Фильтр по дате (дата создания файла на Диске)">
-          📅 <input type="date" id="dateFilter" />
-        </div>
-        <div class="field" title="Поиск по названию файла">
-          🔎 <input type="search" id="search" placeholder="Поиск по имени…" />
-        </div>
-        <div class="field" title="Сортировка">
-          ⬆️⬇️ <select id="sort">
+        <div class="field"><input type="search" id="search" placeholder="🔍 Поиск по имени..." /></div>
+        <div class="field">
+          ⬆️⬇️
+          <select id="sort">
             <option value="new">Сначала новые</option>
             <option value="old">Сначала старые</option>
             <option value="az">Имя A→Z</option>
             <option value="za">Имя Z→A</option>
           </select>
         </div>
-        <button class="btn ghost" id="resetFilters">Сбросить</button>
+        <button class="btn" id="resetFilters">Сбросить</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <div id="loader" class="loader"><div class="dot"></div><div class="dot"></div><div class="dot"></div> Загружаем фото из Яндекс.Диска…</div>
-    <div id="grid" class="grid" aria-live="polite"></div>
-    <div id="empty" class="empty" style="display:none">Нет фото по выбранным фильтрам</div>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" style="display:none">Нет фото</div>
   </main>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
-    <div class="topbar" id="lightboxCounter"></div>
-    <button class="x" id="closeX" aria-label="Закрыть">×</button>
+  <div id="lightbox" class="lightbox">
+    <button class="x" id="closeX">×</button>
     <img id="lightboxImg" alt="Фото" />
     <div class="nav">
-      <button class="prev" id="prevBtn" aria-label="Предыдущее">‹</button>
-      <button class="next" id="nextBtn" aria-label="Следующее">›</button>
+      <button class="prev" id="prevBtn">‹</button>
+      <button class="next" id="nextBtn">›</button>
     </div>
   </div>
 
   <footer>
-    Сделано с любовью • Карта появится позже, когда будут координаты <span title=":)">💚</span>
+    Сделано с любовью 💜
   </footer>
 
 <script>
-  // === ⚙️ НАСТРОЙКИ ===
-  const PUBLIC_LINK = 'https://disk.yandex.ru/d/MNichYVXNwQ-JQ'; // публичная ссылка на папку
-  const API_URL = `https://cloud-api.yandex.net/v1/disk/public/resources?public_key=${encodeURIComponent(PUBLIC_LINK)}&limit=1000&preview_size=XL&preview_crop=true`;
+const PUBLIC_LINK = 'https://disk.yandex.ru/d/MNichYVXNwQ-JQ';
+const API_URL = `https://cloud-api.yandex.net/v1/disk/public/resources?public_key=${encodeURIComponent(PUBLIC_LINK)}&limit=1000`;
 
-  const loader = document.getElementById('loader');
-  const grid = document.getElementById('grid');
-  const empty = document.getElementById('empty');
+const grid = document.getElementById('grid');
+const empty = document.getElementById('empty');
+const search = document.getElementById('search');
+const sort = document.getElementById('sort');
+const resetFilters = document.getElementById('resetFilters');
 
-  const dateFilter = document.getElementById('dateFilter');
-  const search = document.getElementById('search');
-  const sort = document.getElementById('sort');
-  const resetFilters = document.getElementById('resetFilters');
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightboxImg');
+const closeX = document.getElementById('closeX');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
 
-  const lightbox = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightboxImg');
-  const lbCounter = document.getElementById('lightboxCounter');
-  const closeX = document.getElementById('closeX');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
+let allPhotos = [];
+let viewPhotos = [];
+let currentIndex = 0;
 
-  let allPhotos = [];   // {name, created, file, preview}
-  let viewPhotos = [];  // отфильтрованный список
-  let currentIndex = 0;
-
-  // Загрузка списка
-  async function loadPhotos(){
-    loader.style.display = 'flex';
-    try{
-      const res = await fetch(API_URL);
-      if(!res.ok) throw new Error('Ошибка API Яндекс.Диска: ' + res.status);
-      const data = await res.json();
-
-      const items = (data._embedded && data._embedded.items) ? data._embedded.items : [];
-      const images = items.filter(it => it.type === 'file' && (
-        (it.media_type && it.media_type.includes('image')) || /\.(jpe?g|png|webp|gif|heic|bmp)$/i.test(it.name)
-      ));
-
-      allPhotos = images.map(it => ({
-        name: it.name,
-        created: it.created || it.modified || null,
-        file: it.file || it.download_url || null,
-        preview: it.preview || it.file || null
-      })).filter(p => p.file);
-
-      // первичная сортировка: новые сверху
-      allPhotos.sort((a,b)=> new Date(b.created||0) - new Date(a.created||0));
-      applyFilters();
-    }catch(err){
-      console.error(err);
-      grid.innerHTML = `<div class="empty">Не удалось загрузить фото. Проверьте, что папка публичная и содержит изображения.<br><small>${err.message}</small></div>`;
-    }finally{
-      loader.style.display = 'none';
-    }
+async function loadPhotos() {
+  grid.innerHTML = '<div class="empty">Загружаем фото...</div>';
+  try {
+    const res = await fetch(API_URL);
+    const data = await res.json();
+    const items = (data._embedded && data._embedded.items) ? data._embedded.items : [];
+    const images = items.filter(it => it.type === 'file' && /\.(jpe?g|png|webp|gif)$/i.test(it.name));
+    allPhotos = images.map(it => ({
+      name: it.name,
+      file: `https://images.weserv.nl/?url=${encodeURIComponent(it.file || it.download_url)}`
+    }));
+    applyFilters();
+  } catch (e) {
+    grid.innerHTML = `<div class="empty">Ошибка загрузки: ${e.message}</div>`;
   }
+}
 
-  function applyFilters(){
-    let q = (search.value||'').trim().toLowerCase();
-    let d = (dateFilter.value||''); // yyyy-mm-dd
-
-    viewPhotos = allPhotos.filter(p => {
-      const byName = !q || p.name.toLowerCase().includes(q);
-      const byDate = !d || (p.created && p.created.slice(0,10) === d);
-      return byName && byDate;
-    });
-
-    switch(sort.value){
-      case 'new': viewPhotos.sort((a,b)=>new Date(b.created||0)-new Date(a.created||0)); break;
-      case 'old': viewPhotos.sort((a,b)=>new Date(a.created||0)-new Date(b.created||0)); break;
-      case 'az':  viewPhotos.sort((a,b)=>a.name.localeCompare(b.name)); break;
-      case 'za':  viewPhotos.sort((a,b)=>b.name.localeCompare(a.name)); break;
-    }
-
-    renderGrid();
+function applyFilters() {
+  const q = (search.value || '').toLowerCase();
+  viewPhotos = allPhotos.filter(p => !q || p.name.toLowerCase().includes(q));
+  switch (sort.value) {
+    case 'new': viewPhotos.sort((a,b)=>b.name.localeCompare(a.name)); break;
+    case 'old': viewPhotos.sort((a,b)=>a.name.localeCompare(b.name)); break;
+    case 'az': viewPhotos.sort((a,b)=>a.name.localeCompare(b.name)); break;
+    case 'za': viewPhotos.sort((a,b)=>b.name.localeCompare(a.name)); break;
   }
+  renderGrid();
+}
 
-  function renderGrid(){
-    if(viewPhotos.length === 0){
-      grid.innerHTML = '';
-      empty.style.display = 'block';
-      return;
-    }
-    empty.style.display = 'none';
-    grid.innerHTML = viewPhotos.map((p,idx)=>{
-      const dt = p.created ? new Date(p.created) : null;
-      const nice = dt ? dt.toLocaleDateString('ru-RU', {year:'numeric',month:'short',day:'2-digit'}) : '—';
-      const prev = p.preview ? p.preview : p.file;
-      return `
-        <figure class="card" data-idx="${idx}" title="Открыть на весь экран">
-          <img loading="lazy" src="${prev}" alt="${p.name}" />
-          <figcaption class="caption">
-            <span>${escapeHtml(p.name)}</span>
-            <span class="date">${nice}</span>
-          </figcaption>
-        </figure>
-      `;
-    }).join('');
-
-    // навешиваем клики
-    grid.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('click', () => {
-        const idx = Number(card.getAttribute('data-idx'));
-        openLightbox(idx);
-      });
-    });
+function renderGrid() {
+  if (!viewPhotos.length) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
   }
-
-  function openLightbox(idx){
-    currentIndex = idx;
-    updateLightbox();
-    lightbox.classList.add('show');
-  }
-  function updateLightbox(){
-    const item = viewPhotos[currentIndex];
-    if(!item) return;
-    lbImg.src = item.file;
-    lbImg.alt = item.name;
-    lbCounter.textContent = `${currentIndex+1} / ${viewPhotos.length}`;
-  }
-  function closeLightbox(){ lightbox.classList.remove('show'); }
-
-  // Навигация лайтбокса
-  prevBtn.addEventListener('click', ()=>{ currentIndex = (currentIndex - 1 + viewPhotos.length) % viewPhotos.length; updateLightbox(); });
-  nextBtn.addEventListener('click', ()=>{ currentIndex = (currentIndex + 1) % viewPhotos.length; updateLightbox(); });
-  closeX.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLightbox(); });
-  window.addEventListener('keydown', (e)=>{
-    if(!lightbox.classList.contains('show')) return;
-    if(e.key === 'Escape') closeLightbox();
-    if(e.key === 'ArrowLeft') prevBtn.click();
-    if(e.key === 'ArrowRight') nextBtn.click();
+  empty.style.display = 'none';
+  grid.innerHTML = viewPhotos.map((p, idx) => `
+    <figure class="card" data-idx="${idx}" title="Открыть фото">
+      <img loading="lazy" src="${p.file}" alt="${p.name}">
+      <figcaption class="caption">${p.name}</figcaption>
+    </figure>
+  `).join('');
+  grid.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => openLightbox(Number(card.dataset.idx)));
   });
+}
 
-  // Фильтры
-  [dateFilter, search, sort].forEach(el => el.addEventListener('input', applyFilters));
-  resetFilters.addEventListener('click', ()=>{ dateFilter.value=''; search.value=''; sort.value='new'; applyFilters(); });
+function openLightbox(idx) {
+  currentIndex = idx;
+  updateLightbox();
+  lightbox.classList.add('show');
+}
+function updateLightbox() {
+  const item = viewPhotos[currentIndex];
+  lbImg.src = item.file;
+  lbImg.alt = item.name;
+}
+function closeLightbox() { lightbox.classList.remove('show'); }
 
-  // Вспомогательное
-  function escapeHtml(str){
-    return (str||'').replace(/[&<>"']/g, s=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[s]));
-  }
+prevBtn.addEventListener('click', ()=>{ currentIndex = (currentIndex - 1 + viewPhotos.length) % viewPhotos.length; updateLightbox(); });
+nextBtn.addEventListener('click', ()=>{ currentIndex = (currentIndex + 1) % viewPhotos.length; updateLightbox(); });
+closeX.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
 
-  // Старт
-  loadPhotos();
+search.addEventListener('input', applyFilters);
+sort.addEventListener('input', applyFilters);
+resetFilters.addEventListener('click', ()=>{ search.value=''; sort.value='new'; applyFilters(); });
+
+loadPhotos();
 </script>
 </body>
 </html>
