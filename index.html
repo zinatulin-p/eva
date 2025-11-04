@@ -12,8 +12,8 @@
       --bg: #faf7ff;
       --card: #ffffff;
       --accent: #8b5cf6;
-      --shadow: 0 10px 30px rgba(0,0,0,.06);
-      --radius: 18px;
+      --shadow: 0 6px 20px rgba(0,0,0,.05);
+      --radius: 16px;
     }
     * { box-sizing: border-box; }
     body {
@@ -27,10 +27,10 @@
       top: 0;
       z-index: 10;
       background: linear-gradient(180deg,#faf7ff 60%, rgba(250,247,255,0));
-      padding: 24px 16px 8px;
+      padding: 24px 16px 12px;
     }
     .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
-    .title { display: flex; align-items: center; gap: 14px; }
+    .title { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .title h1 { margin: 0; font-size: 28px; font-weight: 800; }
     .chip {
       background: #fff;
@@ -40,46 +40,34 @@
       color: #6b7280;
       box-shadow: var(--shadow);
     }
-    .panel {
+    .albums {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
-      margin-top: 14px;
-    }
-    .field {
-      background: var(--card);
-      border-radius: 999px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
       gap: 8px;
-      box-shadow: var(--shadow);
+      margin-top: 18px;
     }
-    input, select {
+    .album-btn {
       border: none;
-      outline: none;
-      background: transparent;
-      font: inherit;
-      color: inherit;
-    }
-    .btn {
-      border: none;
-      cursor: pointer;
       border-radius: 999px;
-      padding: 10px 14px;
-      font-weight: 700;
-      color: #374151;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
       background: #fff;
+      color: #374151;
       box-shadow: var(--shadow);
+      transition: all .2s ease;
+    }
+    .album-btn.active {
+      background: var(--accent);
+      color: #fff;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 16px;
-      padding: 18px 16px 40px;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      padding: 16px 16px 40px;
     }
     .card {
-      position: relative;
       background: var(--card);
       border-radius: var(--radius);
       overflow: hidden;
@@ -90,17 +78,10 @@
     .card:hover { transform: translateY(-3px); }
     .card img {
       width: 100%;
-      height: 320px;
+      height: 300px;
       object-fit: cover;
       display: block;
       background: #f1f5f9;
-    }
-    .caption {
-      padding: 10px 12px;
-      font-size: 13px;
-      color: #475569;
-      text-align: center;
-      background: #fff;
     }
     .empty {
       padding: 40px;
@@ -115,13 +96,19 @@
       align-items: center;
       justify-content: center;
       z-index: 50;
+      flex-direction: column;
+      gap: 10px;
     }
     .lightbox.show { display: flex; }
     .lightbox img {
       max-width: 95vw;
-      max-height: 88vh;
+      max-height: 85vh;
       border-radius: 12px;
       box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    }
+    .lightbox .date {
+      color: #cbd5e1;
+      font-size: 15px;
     }
     .x {
       position: fixed;
@@ -166,19 +153,7 @@
         <h1>Ева Зинатулина</h1>
         <span class="chip">детская галерея</span>
       </div>
-      <div class="panel">
-        <div class="field"><input type="search" id="search" placeholder="🔍 Поиск по имени..." /></div>
-        <div class="field">
-          ⬆️⬇️
-          <select id="sort">
-            <option value="new">Сначала новые</option>
-            <option value="old">Сначала старые</option>
-            <option value="az">Имя A→Z</option>
-            <option value="za">Имя Z→A</option>
-          </select>
-        </div>
-        <button class="btn" id="resetFilters">Сбросить</button>
-      </div>
+      <div id="albums" class="albums"></div>
     </div>
   </header>
 
@@ -190,6 +165,7 @@
   <div id="lightbox" class="lightbox">
     <button class="x" id="closeX">×</button>
     <img id="lightboxImg" alt="Фото" />
+    <div class="date" id="lightboxDate"></div>
     <div class="nav">
       <button class="prev" id="prevBtn">‹</button>
       <button class="next" id="nextBtn">›</button>
@@ -202,22 +178,32 @@
 
 <script>
 const PUBLIC_LINK = 'https://disk.yandex.ru/d/MNichYVXNwQ-JQ';
-const API_URL = `https://cloud-api.yandex.net/v1/disk/public/resources?public_key=${encodeURIComponent(PUBLIC_LINK)}&limit=1000`;
 
+// --- Настройки ---
+const albums = {
+  "Хоккей 🏒": ["DSCF8238.JPG", "DSCF8233.JPG", "DSCF8231.JPG"],
+  "Море 🌊": ["IMG_0001.JPG", "IMG_0002.JPG"]
+};
+const dates = {
+  "DSCF8238.JPG": "2024-11-02",
+  "DSCF8233.JPG": "2024-11-02"
+};
+// ------------------
+
+const API_URL = `https://cloud-api.yandex.net/v1/disk/public/resources?public_key=${encodeURIComponent(PUBLIC_LINK)}&limit=1000`;
 const grid = document.getElementById('grid');
 const empty = document.getElementById('empty');
-const search = document.getElementById('search');
-const sort = document.getElementById('sort');
-const resetFilters = document.getElementById('resetFilters');
-
+const albumsDiv = document.getElementById('albums');
 const lightbox = document.getElementById('lightbox');
 const lbImg = document.getElementById('lightboxImg');
+const lbDate = document.getElementById('lightboxDate');
 const closeX = document.getElementById('closeX');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 
 let allPhotos = [];
 let viewPhotos = [];
+let currentAlbum = null;
 let currentIndex = 0;
 
 async function loadPhotos() {
@@ -231,20 +217,42 @@ async function loadPhotos() {
       name: it.name,
       file: `https://images.weserv.nl/?url=${encodeURIComponent(it.file || it.download_url)}`
     }));
-    applyFilters();
+    renderAlbums();
+    setActiveAlbum(Object.keys(albums)[0] || 'Все фото');
   } catch (e) {
     grid.innerHTML = `<div class="empty">Ошибка загрузки: ${e.message}</div>`;
   }
 }
 
-function applyFilters() {
-  const q = (search.value || '').toLowerCase();
-  viewPhotos = allPhotos.filter(p => !q || p.name.toLowerCase().includes(q));
-  switch (sort.value) {
-    case 'new': viewPhotos.sort((a,b)=>b.name.localeCompare(a.name)); break;
-    case 'old': viewPhotos.sort((a,b)=>a.name.localeCompare(b.name)); break;
-    case 'az': viewPhotos.sort((a,b)=>a.name.localeCompare(b.name)); break;
-    case 'za': viewPhotos.sort((a,b)=>b.name.localeCompare(a.name)); break;
+function renderAlbums() {
+  const keys = Object.keys(albums);
+  const allBtn = document.createElement('button');
+  allBtn.className = 'album-btn active';
+  allBtn.textContent = 'Все фото';
+  allBtn.onclick = () => setActiveAlbum('Все фото');
+  albumsDiv.appendChild(allBtn);
+  keys.forEach(name => {
+    const btn = document.createElement('button');
+    btn.className = 'album-btn';
+    btn.textContent = name;
+    btn.onclick = () => setActiveAlbum(name);
+    albumsDiv.appendChild(btn);
+  });
+}
+
+function setActiveAlbum(name) {
+  document.querySelectorAll('.album-btn').forEach(b => b.classList.remove('active'));
+  [...albumsDiv.children].find(b => b.textContent === name)?.classList.add('active');
+  currentAlbum = name;
+  applyAlbumFilter();
+}
+
+function applyAlbumFilter() {
+  if (currentAlbum === 'Все фото' || !currentAlbum) {
+    viewPhotos = allPhotos;
+  } else {
+    const allowed = albums[currentAlbum] || [];
+    viewPhotos = allPhotos.filter(p => allowed.includes(p.name));
   }
   renderGrid();
 }
@@ -257,10 +265,9 @@ function renderGrid() {
   }
   empty.style.display = 'none';
   grid.innerHTML = viewPhotos.map((p, idx) => `
-    <figure class="card" data-idx="${idx}" title="Открыть фото">
+    <div class="card" data-idx="${idx}">
       <img loading="lazy" src="${p.file}" alt="${p.name}">
-      <figcaption class="caption">${p.name}</figcaption>
-    </figure>
+    </div>
   `).join('');
   grid.querySelectorAll('.card').forEach(card => {
     card.addEventListener('click', () => openLightbox(Number(card.dataset.idx)));
@@ -275,7 +282,11 @@ function openLightbox(idx) {
 function updateLightbox() {
   const item = viewPhotos[currentIndex];
   lbImg.src = item.file;
-  lbImg.alt = item.name;
+  lbDate.textContent = dates[item.name] ? formatDate(dates[item.name]) : '';
+}
+function formatDate(str) {
+  const d = new Date(str);
+  return d.toLocaleDateString('ru-RU', {year:'numeric', month:'long', day:'numeric'});
 }
 function closeLightbox() { lightbox.classList.remove('show'); }
 
@@ -283,10 +294,6 @@ prevBtn.addEventListener('click', ()=>{ currentIndex = (currentIndex - 1 + viewP
 nextBtn.addEventListener('click', ()=>{ currentIndex = (currentIndex + 1) % viewPhotos.length; updateLightbox(); });
 closeX.addEventListener('click', closeLightbox);
 lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
-
-search.addEventListener('input', applyFilters);
-sort.addEventListener('input', applyFilters);
-resetFilters.addEventListener('click', ()=>{ search.value=''; sort.value='new'; applyFilters(); });
 
 loadPhotos();
 </script>
